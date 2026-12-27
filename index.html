@@ -1,327 +1,140 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nisa Kharrl — Portfolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nisa Kharrl | Celestial Atelier</title>
+<meta name="description" content="Portfolio of Nisa Kharrl, IT Co-op student at UTS: cloud, identity, security and automation.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=DM+Sans:wght@400;500&family=DM+Mono&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#F2F5F4; --surface:#FFFFFF; --ink:#1B2430; --muted:#566170; --line:#D3DADF;
-  --accent:#2F5D8A; --accent-soft:#E2EAF2; --signal:#B8902A; --signal-soft:#F4ECD6;
-  --display:"Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
-  --body:"Public Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
-  color-scheme: light;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#12171D; --surface:#1A212A; --ink:#E6EBEF; --muted:#9BA7B3; --line:#2D3743;
-    --accent:#86AEDB; --accent-soft:#1F2D3D; --signal:#D9B85A; --signal-soft:#2E2A1C;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#12171D; --surface:#1A212A; --ink:#E6EBEF; --muted:#9BA7B3; --line:#2D3743;
-  --accent:#86AEDB; --accent-soft:#1F2D3D; --signal:#D9B85A; --signal-soft:#2E2A1C;
-  color-scheme: dark;
-}
-*,*::before,*::after{box-sizing:inherit}
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
-img{max-width:100%}
-a{color:var(--accent);text-underline-offset:3px}
-a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(1.25rem,4vw,2.5rem)}
-h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;letter-spacing:-.01em}
-h2{font-size:clamp(1.75rem,3.2vw,2.4rem);font-weight:800;margin-bottom:.5rem}
-.section{padding:clamp(3rem,7vw,5rem) 0;border-top:1px solid var(--line)}
-.lede{color:var(--muted);max-width:62ch;margin:0 0 2rem}
-
-/* Hero */
-.hero{padding:clamp(3rem,8vw,6rem) 0 clamp(3rem,6vw,4.5rem)}
-.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
-.hero h1{font-size:clamp(2.6rem,6.5vw,4.6rem);font-weight:800;letter-spacing:-.03em}
-.hero .role{font-family:var(--display);font-weight:500;font-size:clamp(1.15rem,2.2vw,1.45rem);margin:.9rem 0 1.1rem;color:var(--ink)}
-.hero p{max-width:52ch;color:var(--muted);margin:0 0 1.6rem}
-.actions{display:flex;flex-wrap:wrap;gap:.75rem}
-.btn{display:inline-block;font-weight:600;text-decoration:none;padding:.7rem 1.15rem;border-radius:999px;border:1.5px solid var(--accent);color:var(--accent)}
-.btn.primary{background:var(--accent);color:var(--bg)}
-
-/* Flow diagram: the memorable element */
-.flow{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.5rem 1.4rem 1.2rem}
-.flow-title{font-family:var(--display);font-weight:700;font-size:1.05rem;margin:0 0 1.2rem}
-.steps{list-style:none;margin:0;padding:0;position:relative}
-.steps li{position:relative;display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;padding-bottom:1.35rem}
-.steps li:last-child{padding-bottom:0}
-.steps li::before{content:"";position:absolute;left:1.15rem;top:2.4rem;bottom:0;width:2px;background:var(--line)}
-.steps li:last-child::before{display:none}
-.node{width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-family:var(--display);font-weight:800;position:relative;z-index:1}
-.steps li.out .node{background:var(--signal-soft);color:var(--signal)}
-.steps strong{display:block;font-family:var(--display);font-weight:700;font-size:1.02rem;line-height:1.3}
-.steps span{color:var(--muted);font-size:.93rem}
-.pulse{position:absolute;left:calc(1.15rem - 4px);top:2.4rem;width:10px;height:10px;border-radius:50%;background:var(--signal);z-index:2;animation:travel 3.2s ease-in-out 0.6s 2 both}
-@keyframes travel{0%{transform:translateY(0);opacity:0}10%{opacity:1}85%{opacity:1}100%{transform:translateY(var(--dist,180px));opacity:0}}
-@media (prefers-reduced-motion: reduce){.pulse{display:none}}
-.flow-note{margin:1.2rem 0 0;padding-top:1rem;border-top:1px dashed var(--line);font-size:.9rem;color:var(--muted)}
-
-/* Skills */
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.6rem 2.2rem}
-.skills h3{font-size:1.1rem;font-weight:700;margin-bottom:.35rem}
-.skills p{margin:0;color:var(--muted);font-size:.97rem}
-
-/* Filters */
-.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 2rem}
-.filters button{font:inherit;font-size:.92rem;font-weight:500;padding:.45rem .95rem;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
-.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-
-/* Case studies */
-.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(1.25rem,4vw,3rem);padding:2rem 0;border-top:1px solid var(--line)}
-.case:first-of-type{border-top:0;padding-top:0}
-.case h3{font-size:clamp(1.35rem,2.4vw,1.7rem);font-weight:700;margin-bottom:.7rem}
-.kind{display:inline-block;font-size:.82rem;font-weight:600;padding:.2rem .65rem;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-bottom:.8rem}
-.tools{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem;padding:0;list-style:none}
-.tools li{font-size:.82rem;padding:.15rem .55rem;border:1px solid var(--line);border-radius:6px;color:var(--muted)}
-dl{margin:0;display:grid;gap:.9rem}
-dt{font-family:var(--display);font-weight:700;font-size:.98rem}
-dd{margin:.15rem 0 0;color:var(--muted)}
-
-/* Smaller work */
-.more-title{font-size:1.3rem;font-weight:700;margin:3rem 0 1rem}
-.more{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:0 2.5rem;list-style:none;margin:0;padding:0}
-.more li{padding:1.1rem 0;border-top:1px solid var(--line)}
-.more h4{font-family:var(--display);font-size:1.05rem;font-weight:700;margin:0 0 .3rem;line-height:1.3}
-.more p{margin:0;color:var(--muted);font-size:.95rem}
-[hidden]{display:none!important}
-.empty{color:var(--muted)}
-
-/* Timeline */
-.timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
-.timeline li{position:relative;padding:0 0 2rem 1.6rem}
-.timeline li:last-child{padding-bottom:0}
-.timeline li::before{content:"";position:absolute;left:-7px;top:.45rem;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
-.timeline .when{font-size:.9rem;color:var(--muted)}
-.timeline h3{font-size:1.2rem;font-weight:700;margin:.15rem 0 .4rem}
-.timeline p{margin:0;max-width:64ch;color:var(--muted)}
-
-.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem}
-.edu h3{font-size:1.15rem;font-weight:700;margin-bottom:.3rem}
-.edu p{margin:0;color:var(--muted)}
-
-footer{padding:clamp(3rem,7vw,5rem) 0 3rem;border-top:1px solid var(--line)}
-footer h2{margin-bottom:1rem}
-footer p{color:var(--muted);max-width:56ch}
-
-@media (max-width:820px){
-  .hero-grid,.case{grid-template-columns:1fr}
-}
+:root{--night:#0B1429;--twilight:#172844;--astral:#263B59;--moon:#E9E5DE;--gold:#D4BD91;--text:#F3EEE6;--ink:#172238;--silver:#C8D0D9}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--text);font:400 17px/1.65 'DM Sans',sans-serif}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.1}
+h1{font-size:clamp(3rem,9vw,6.5rem);max-width:11ch}
+h2{font-size:clamp(2.2rem,5vw,3.6rem);margin-bottom:1.2rem}
+h3{font-size:1.6rem;margin-bottom:.4rem}
+a{color:inherit}
+nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:1.2rem;padding:.9rem 6vw;background:#0B1429e6}
+nav a{text-decoration:none}nav a:first-child{margin-right:auto;font-family:'Cormorant Garamond',serif;font-size:1.3rem}
+section{padding:6rem max(6vw,calc(50vw - 560px))}
+#top{position:relative;min-height:92vh;display:flex;flex-direction:column;justify-content:center;gap:1.4rem;overflow:hidden}
+#top>*:not(canvas,.orb,.cloud){position:relative;max-width:40rem}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.orb{position:absolute;right:9vw;top:12%;width:min(30vw,230px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#F5F0E8,#C8D0D9 55%,#9CAFC2);box-shadow:0 0 90px 25px #9CAFC255}
+.cloud{position:absolute;bottom:-90px;left:-10%;width:120%;height:260px;background:radial-gradient(ellipse at 20% 60%,#C8D0D944,transparent 45%),radial-gradient(ellipse at 65% 70%,#A99BA744,transparent 50%);animation:drift 30s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(6%)}}
+.btn{display:inline-block;padding:.8rem 1.5rem;border:1px solid var(--gold);border-radius:999px;background:none;color:inherit;font:inherit;text-decoration:none;cursor:pointer;margin:0 .6rem .6rem 0}
+.gold{background:var(--gold);color:var(--night)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.alt{background:var(--twilight)}
+.day{background:linear-gradient(#F5F0E8,var(--moon));color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:2rem}
+#sky{width:100%;max-width:640px;display:block;margin:0 auto 1rem}
+#sky line{stroke:var(--gold);opacity:.3}
+.pick{display:flex;flex-wrap:wrap;justify-content:center}
+.pick button[aria-pressed=true]{background:var(--gold);color:var(--night)}
+#sky circle{fill:var(--silver);cursor:pointer;transition:.3s}
+#sky circle.on{fill:var(--gold);filter:drop-shadow(0 0 8px var(--gold))}
+#sky text{fill:var(--text);font:14px 'DM Sans';text-anchor:middle}
+article{border-top:1px solid var(--gold);padding-top:1.1rem;transition:opacity .3s}
+article.dim{opacity:.25}
+article small{display:block;font:13px 'DM Mono',monospace;color:var(--gold);margin-top:.7rem}
+ol{list-style:none;padding:0;border-left:1px solid var(--ink)}
+li{position:relative;padding:0 0 1.8rem 1.8rem}
+li::before{content:"✦";position:absolute;left:-.5em}
+.lab{max-width:36rem;background:var(--astral);padding:2rem;border-radius:16px}
+input{width:100%;padding:.8rem;margin:.4rem 0 1rem;font:16px 'DM Mono',monospace;border-radius:8px;border:1px solid var(--silver);background:var(--night);color:var(--text)}
+footer{text-align:center;padding:2rem;color:var(--silver)}
+@media(max-width:700px){.orb{top:3%;right:4%;width:110px;opacity:.6}#sky text{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<main>
-  <header class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <h1>Nisa Kharrl</h1>
-        <p class="role">IT &amp; platform intern on UpGuard’s CISO team. IT student at UTS.</p>
-        <p>I build the quiet systems that keep a security team running: infrastructure templates, automations, access processes and AI agents. This page collects what I’ve worked on, at UpGuard and before it.</p>
-        <div class="actions">
-          <a class="btn primary" href="#work">See my work</a>
-          <a class="btn" href="#contact">Get in touch</a>
-        </div>
-      </div>
+<nav><a href="#top">Nisa Kharrl</a><a href="#work">Work</a><a href="#story">About</a><a href="#lab">Lab</a><a href="#contact">Contact</a></nav>
 
-      <figure class="flow" aria-label="Diagram of the secrets rotation reminder workflow">
-        <p class="flow-title">How my secrets rotation reminder works</p>
-        <ol class="steps" id="steps">
-          <span class="pulse" aria-hidden="true"></span>
-          <li><div class="node">1</div><div><strong>Rotation registry</strong><span>Each secret’s owner, last rotation date and interval. Metadata only, never the secret itself.</span></div></li>
-          <li><div class="node">2</div><div><strong>Daily read-only check</strong><span>An n8n workflow looks for anything due within the next seven days.</span></div></li>
-          <li class="out"><div class="node">3</div><div><strong>Task for the owner</strong><span>An assigned, due-dated Asana task, so rotation happens on time and someone owns it.</span></div></li>
-        </ol>
-        <figcaption class="flow-note">Designed so the automation can’t read secret values, keeping its attack surface as small as possible.</figcaption>
-      </figure>
-    </div>
-  </header>
+<section id="top">
+<canvas aria-hidden="true"></canvas><div class="orb" aria-hidden="true"></div><div class="cloud" aria-hidden="true"></div>
+<h1>Where imagination meets engineering.</h1>
+<p>I’m Nisa, a Bachelor of Information Technology (Co-op) student at UTS with a sub-major in Networking and Cybersecurity. I work with cloud, identity, security and automation.</p>
+<div><a class="btn gold" href="#work">Explore my work</a><a class="btn" href="resume.pdf">Download résumé</a></div>
+</section>
 
-  <section class="section" aria-labelledby="skills-h">
-    <div class="wrap">
-      <h2 id="skills-h">What I work with</h2>
-      <p class="lede">Skills I’ve used on real problems during my internship, plus the ones I bring from study, tutoring and debating.</p>
-      <div class="skills">
-        <div><h3>Cloud &amp; infrastructure as code</h3><p>Google Cloud Platform project provisioning and IAM, Terraform, Linux fundamentals.</p></div>
-        <div><h3>Automation</h3><p>n8n and Zapier workflows, Slack and Asana integrations, self-hosted n8n in Docker.</p></div>
-        <div><h3>Identity &amp; access</h3><p>Okta groups and app integrations, SSO, SCIM and JIT provisioning, access request design.</p></div>
-        <div><h3>AI agents</h3><p>Claude Code agents and sub-agents, Google Gemini Gems for knowledge management.</p></div>
-        <div><h3>Security governance</h3><p>Secrets and API key management, endpoint vulnerability remediation, policy and Trust Center review, least-privilege design.</p></div>
-        <div><h3>Networking &amp; programming</h3><p>Networking fundamentals with hands-on work on physical networking equipment. Java, HTML, CSS and JavaScript from university, plus GitHub.</p></div>
-        <div><h3>Communication</h3><p>Runbooks, knowledge-base articles, project write-ups and presentations. English, Urdu and Arabic.</p></div>
-      </div>
-    </div>
-  </section>
+<section id="work" class="alt">
+<h2>Follow a constellation</h2>
+<p>Choose a star to light up the work behind it. Choose it again to see everything.</p>
+<svg id="sky" viewBox="0 0 600 300" role="group" aria-label="Skill constellation"></svg>
+<div class="pick"></div>
+<div class="grid" id="projects" style="margin-top:3rem">
+<article data-s="Cloud"><h3>GCP Terraform starter template</h3><p>A reusable template so teams can provision their own Google Cloud projects consistently.</p><small>Terraform, GCP. Built at UpGuard</small></article>
+<article data-s="Cloud Automation"><h3>Self-service GCP requests</h3><p>Redesigned the intake form, n8n workflow and help bot article after nearly half of submissions were failing on formatting.</p><small>n8n, Asana. Built at UpGuard</small></article>
+<article data-s="Security Automation"><h3>Secrets rotation reminder</h3><p>A least-privilege design that keeps secret values out of the automation layer, refined with senior engineers.</p><small>Workflow design</small></article>
+<article data-s="AI Identity Automation"><h3>IT productivity assistant</h3><p>Claude Code sub-agents for help desk triage and Okta application integrations.</p><small>Claude Code, Okta. Worked on at UpGuard</small></article>
+<article data-s="Identity Security"><h3>Identity and access</h3><p>Assessed SCIM and JIT support, integrated SSO and used Okta groups to manage GitHub team membership.</p><small>Okta, GitHub</small></article>
+<article data-s="Web"><h3>Veridian Studio</h3><p>An independent digital studio site and design concept.</p><small>Independent build</small></article>
+</div>
+</section>
 
-  <section class="section" id="work" aria-labelledby="work-h">
-    <div class="wrap">
-      <h2 id="work-h">Work at UpGuard</h2>
-      <p class="lede">IT/Platform Intern, CISO team, Sydney. July 2026 to now. Filter by area to see the projects in it.</p>
+<section id="story" class="day">
+<h2>Curiosity is my starting point</h2>
+<div class="grid">
+<div><p>I run my own tutoring business for Kindergarten to Year 12 students, and volunteer as a weekend teacher at ISRA Youth College.</p><p style="margin-top:1rem">I won two inter-school debating grand finals, captained a cricket team at Bankstown Sports Cricket Club, and speak English, Urdu and Arabic.</p></div>
+<ol>
+<li><strong>2016 to 2020</strong><br>Cricket team captain</li>
+<li><strong>2021 to 2025</strong><br>Inter-school debating</li>
+<li><strong>2025 onwards</strong><br>Tutoring business</li>
+<li><strong>2026</strong><br>Started at UTS and began teaching at ISRA</li>
+<li><strong>July to December 2026</strong><br>IT/Platform Intern, UpGuard CISO team</li>
+</ol>
+</div>
+</section>
 
-      <div class="filters" role="group" aria-label="Filter projects by area">
-        <button type="button" data-filter="all" aria-pressed="true">All</button>
-        <button type="button" data-filter="cloud" aria-pressed="false">Cloud &amp; IaC</button>
-        <button type="button" data-filter="automation" aria-pressed="false">Automation</button>
-        <button type="button" data-filter="identity" aria-pressed="false">Identity &amp; access</button>
-        <button type="button" data-filter="ai" aria-pressed="false">AI agents</button>
-        <button type="button" data-filter="security" aria-pressed="false">Security &amp; governance</button>
-        <button type="button" data-filter="docs" aria-pressed="false">Documentation</button>
-      </div>
+<section id="lab">
+<h2>The Observatory</h2>
+<div class="lab">
+<h3>Fix the request</h3>
+<p>Name a pretend cloud project. The checker tells you what would stop it going through.</p>
+<label for="pid">Project ID</label>
+<input id="pid" value="My Project_1" autocomplete="off" spellcheck="false">
+<p id="out" aria-live="polite"></p>
+</div>
+</section>
 
-      <div id="cases">
-        <article class="case" data-tags="security automation">
-          <div>
-            <span class="kind">Design</span>
-            <h3>Secrets rotation reminder workflow</h3>
-            <ul class="tools"><li>n8n</li><li>Asana</li><li>Google Cloud Secret Manager</li><li>GitHub</li></ul>
-          </div>
-          <dl>
-            <div><dt>The problem</dt><dd>API keys and tokens used by internal automations had no consistent rotation schedule or clear owner.</dd></div>
-            <div><dt>What I did</dt><dd>Wrote the project proposal and designed a registry of secrets, a daily n8n check and Asana reminder tasks for each owner. I refined the design through review with senior engineers.</dd></div>
-            <div><dt>What I learned</dt><dd>Scoping down is a design decision. I started out wanting automated rotation, and moved to reminders only so the automation layer never has to touch secret values.</dd></div>
-          </dl>
-        </article>
-
-        <article class="case" data-tags="cloud">
-          <div>
-            <span class="kind">Build</span>
-            <h3>GCP Terraform starter template</h3>
-            <ul class="tools"><li>Terraform</li><li>Google Cloud Platform</li><li>IAM</li></ul>
-          </div>
-          <dl>
-            <div><dt>The problem</dt><dd>Teams setting up their own Google Cloud projects needed a consistent, repeatable starting point.</dd></div>
-            <div><dt>What I did</dt><dd>Built a reusable Terraform template that anyone can copy to provision a new GCP project with infrastructure as code.</dd></div>
-            <div><dt>Why it matters</dt><dd>Projects start from the same reviewed baseline instead of being configured by hand each time.</dd></div>
-          </dl>
-        </article>
-
-        <article class="case" data-tags="cloud automation docs">
-          <div>
-            <span class="kind">Process redesign</span>
-            <h3>Self-service GCP project requests</h3>
-            <ul class="tools"><li>Asana forms</li><li>n8n</li><li>Knowledge base</li></ul>
-          </div>
-          <dl>
-            <div><dt>The problem</dt><dd>Requesting a new GCP project was a manual back-and-forth. When I reviewed real submissions, nearly half were failing because people entered details in inconsistent formats.</dd></div>
-            <div><dt>What I did</dt><dd>Redesigned the Asana intake form around dropdowns and standard naming, worked on the n8n workflow that validates and routes each request, and wrote the knowledge-base article the internal IT help bot uses to answer questions.</dd></div>
-            <div><dt>What I learned</dt><dd>When automation fails, the fix isn’t always in the code. Collecting clean, structured input at the start made the whole process more reliable.</dd></div>
-          </dl>
-        </article>
-
-        <article class="case" data-tags="ai identity">
-          <div>
-            <span class="kind">Build</span>
-            <h3>IT Productivity Assistant</h3>
-            <ul class="tools"><li>Claude Code</li><li>Sub-agents</li><li>Okta</li></ul>
-          </div>
-          <dl>
-            <div><dt>The idea</dt><dd>When the CISO asked everyone on the team to build an agent, I first mapped the team’s pain points against its goals to choose what to build.</dd></div>
-            <div><dt>What I’m building</dt><dd>A main agent in Claude Code with specialist sub-agents: one triages IT help desk tickets and finds the ones I can resolve with my access, another supports Okta app integrations.</dd></div>
-          </dl>
-        </article>
-      </div>
-      <p class="empty" id="cases-empty" hidden>No featured projects in this area. See the list below.</p>
-
-      <h3 class="more-title">More projects</h3>
-      <ul class="more" id="more">
-        <li data-tags="identity"><h4>Access requests and automatic provisioning</h4><p>Assessed which SaaS apps support SCIM or JIT provisioning through Okta, and set up Okta groups to manage GitHub team membership.</p></li>
-        <li data-tags="automation"><h4>Cloudflare outage alerts</h4><p>An n8n workflow that posts to the internal IT Slack channel when Cloudflare has an outage, matching the team’s existing status alerts.</p></li>
-        <li data-tags="automation"><h4>Zapier to n8n migration</h4><p>Helped move existing Zapier workflows onto the team’s self-hosted n8n.</p></li>
-        <li data-tags="automation cloud"><h4>Faster n8n upgrades</h4><p>Researched how other organisations upgrade a customised, self-hosted n8n Docker image, and suggested ways to make upgrades quicker and less error-prone.</p></li>
-        <li data-tags="security"><h4>API key audit</h4><p>Audited API keys for a core business system, working with each key’s owner to confirm its purpose and whether it is still needed.</p></li>
-        <li data-tags="security"><h4>Policy and Trust Center audit</h4><p>Compared customer-facing policies and Trust Center documents against internal source versions and logged outdated content in a findings tracker.</p></li>
-        <li data-tags="security ai"><h4>macOS patching support</h4><p>Supporting a Mac vulnerability remediation project, with a Claude Code sub-agent to help coordinate the work.</p></li>
-        <li data-tags="docs"><h4>Emergency door release runbook</h4><p>Wrote a step-by-step runbook for the Sydney office’s emergency door release and gathered feedback from colleagues.</p></li>
-        <li data-tags="ai docs"><h4>AI-assisted knowledge management</h4><p>Researched and presented how Google Gemini Gems could support internal IT and security operations workflows.</p></li>
-        <li data-tags="identity docs"><h4>SaaS administration</h4><p>Supported an Asana workspace restructure, Notion account management and an analysis of SSO subscriptions.</p></li>
-        <li data-tags="docs"><h4>Slack app consolidation</h4><p>Mapping every app in the company’s Slack workspace to find overlap and recommend which to consolidate.</p></li>
-        <li data-tags="identity docs"><h4>Google Workspace licensing</h4><p>Handled licence requests with the vendor and documented how licence requests work, so the process is easy for others to follow.</p></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="beyond-h">
-    <div class="wrap">
-      <h2 id="beyond-h">Beyond UpGuard</h2>
-      <p class="lede">Most recent first.</p>
-      <ol class="timeline">
-        <li><span class="when">Feb 2026 to now</span><h3>Volunteer teacher, ISRA Youth College</h3><p>Teach and mentor students in weekend youth programs, preparing lesson materials and explaining ideas clearly to groups from different backgrounds.</p></li>
-        <li><span class="when">Jan 2025 to now</span><h3>Self-employed tutor</h3><p>Run my own tutoring business, teaching students from Kindergarten to Year 12 online and in person, including HSC English Advanced, Mathematics Standard, Biology and Health and Movement Science. I track each student’s progress with structured spreadsheets and individual study plans.</p></li>
-        <li><span class="when">Feb 2021 to Aug 2025</span><h3>Inter-school debating</h3><p>Represented my school and won two grand finals, learning to build an argument as a team and adapt it to new information.</p></li>
-        <li><span class="when">Jan 2016 to Jul 2020</span><h3>Team captain, Bankstown Sports Cricket Club</h3><p>Led the team in competition, coordinated player strategy and kept teammates motivated.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="edu-h">
-    <div class="wrap">
-      <h2 id="edu-h">Education</h2>
-      <div class="edu" style="margin-top:1.5rem">
-        <div><h3>University of Technology Sydney</h3><p>Bachelor of Information Technology (Co-op), Co-operative Scholarship Program. Feb 2026 to 2028 (expected). Planning to major in cyber security. Completed subjects include Networking Fundamentals, Programming Fundamentals, Web Systems and Communication for IT Professionals.</p></div>
-        <div><h3>Malek Fahd Islamic School</h3><p>Higher School Certificate, 2025. ATAR 93.95, Dux, Band 6 in English Advanced and Mathematics Standard.</p></div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer id="contact">
-  <div class="wrap">
-    <h2>Get in touch</h2>
-    <p>I’m looking for internships and research opportunities in cyber security, cloud and identity. Email is the fastest way to reach me.</p>
-    <div class="actions" style="margin-top:1.4rem">
-      <a class="btn primary" href="mailto:nisakharrl@gmail.com">Email nisakharrl@gmail.com</a>
-      <a class="btn" href="https://www.linkedin.com/in/nisa-kharrl/" target="_blank" rel="noopener">View LinkedIn</a>
-    </div>
-  </div>
-</footer>
+<section id="contact" class="alt">
+<h2>There is always more to discover</h2>
+<p style="margin-bottom:1.5rem">I’m interested in new challenges and chances to build something meaningful.</p>
+<a class="btn gold" href="mailto:nisakharrl@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/nisa-kharrl">LinkedIn</a><a class="btn" href="https://github.com/nisa-roy">GitHub</a>
+</section>
+<footer>✦ Nisa Kharrl, Sydney</footer>
 
 <script>
-(function(){
-  // Size the pulse travel distance to the diagram
-  var steps=document.getElementById('steps');
-  var pulse=steps&&steps.querySelector('.pulse');
-  function size(){
-    var items=steps.querySelectorAll('li');
-    if(!items.length||!pulse)return;
-    var last=items[items.length-1];
-    var d=last.offsetTop - items[0].offsetTop;
-    pulse.style.setProperty('--dist',d+'px');
-  }
-  size(); window.addEventListener('resize',size);
+const c=document.querySelector('canvas'),x=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let stars=[];
+function size(){c.width=c.offsetWidth;c.height=c.offsetHeight;stars=Array.from({length:Math.min(220,c.width/5)},()=>[Math.random()*c.width,Math.random()*c.height,Math.random()*1.5+.3,Math.random()*6]);draw(0)}
+function draw(t){x.clearRect(0,0,c.width,c.height);x.fillStyle='#F3EEE6';for(const[a,b,r,p]of stars){x.globalAlpha=.6+.4*Math.sin(t/900+p);x.beginPath();x.arc(a,b,r,0,7);x.fill()}}
+function loop(t){draw(t);requestAnimationFrame(loop)}
+addEventListener('resize',size);size();if(!still)requestAnimationFrame(loop);
 
-  // Filters
-  var buttons=document.querySelectorAll('.filters button');
-  var cases=document.querySelectorAll('#cases .case');
-  var more=document.querySelectorAll('#more li');
-  var empty=document.getElementById('cases-empty');
-  buttons.forEach(function(b){
-    b.addEventListener('click',function(){
-      var f=b.getAttribute('data-filter');
-      buttons.forEach(function(x){x.setAttribute('aria-pressed', x===b?'true':'false');});
-      var shown=0;
-      cases.forEach(function(c){
-        var ok=f==='all'||c.dataset.tags.split(' ').indexOf(f)>-1;
-        c.hidden=!ok; if(ok)shown++;
-      });
-      more.forEach(function(m){
-        m.hidden=!(f==='all'||m.dataset.tags.split(' ').indexOf(f)>-1);
-      });
-      empty.hidden=shown>0;
-    });
-  });
-})();
+const nodes=[['Cloud',80,90],['Security',200,210],['Identity',290,70],['Automation',380,190],['AI',480,70],['Web',530,240]];
+const sky=document.getElementById('sky'),pick=document.querySelector('.pick');
+sky.innerHTML=nodes.slice(1).map((n,i)=>`<line x1="${nodes[i][1]}" y1="${nodes[i][2]}" x2="${n[1]}" y2="${n[2]}"/>`).join('')+nodes.map(([n,a,b])=>`<circle data-n="${n}" cx="${a}" cy="${b}" r="11"/><text x="${a}" y="${b+34}">${n}</text>`).join('');
+pick.innerHTML=nodes.map(([n])=>`<button class="btn" data-n="${n}" aria-pressed="false">${n}</button>`).join('');
+let chosen=null;
+function choose(e){const n=e.target.dataset.n;if(!n)return;chosen=chosen===n?null:n;
+document.querySelectorAll('#sky circle').forEach(el=>el.classList.toggle('on',el.dataset.n===chosen));
+pick.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',el.dataset.n===chosen));
+document.querySelectorAll('article').forEach(el=>el.classList.toggle('dim',!!chosen&&!el.dataset.s.split(' ').includes(chosen)))}
+sky.onclick=pick.onclick=choose;
+
+const pid=document.getElementById('pid'),out=document.getElementById('out');
+function check(){const v=pid.value,e=[];
+if(v.length<6||v.length>30)e.push('use 6 to 30 characters');
+if(!/^[a-z]/.test(v))e.push('start with a lowercase letter');
+if(/[^a-z0-9-]/.test(v))e.push('use only lowercase letters, numbers and hyphens');
+if(v.endsWith('-'))e.push('don’t end with a hyphen');
+out.textContent=e.length?'To fix: '+e.join('; ')+'.':'✦ Ready. This request would go through.'}
+pid.oninput=check;check();
 </script>
 </body>
 </html>
