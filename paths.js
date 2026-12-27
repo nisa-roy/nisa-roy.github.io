@@ -71,7 +71,6 @@ const openPath=key=>{
   }));
 };
 $$('.pad').forEach(b=>b.addEventListener('click',e=>{openPath(b.dataset.path);if(e.detail)b.blur()}));
-$('.book').addEventListener('click',()=>show($('#story').innerHTML,null));
 panel.querySelector('.close').addEventListener('click',()=>panel.close());
 panel.addEventListener('click',e=>{
   if(e.target===panel)panel.close();
