@@ -8,7 +8,7 @@
 <title>Nisa Kharrl — Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;1,6..12,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Parisienne&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;1,6..12,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -27,7 +27,6 @@
   <p class="type"><span class="sr">I build cloud automation, safer access and helpful AI tools.</span><span id="type" aria-hidden="true"></span></p>
   <p>I'm Nisa, an IT student and aspiring engineer exploring the space between software, cloud infrastructure, cybersecurity and thoughtful design.</p>
   <div class="actions"><a class="button" href="#work">See my work</a><a class="button ghost" href="#about">About me</a></div>
-  <a class="scroll" href="#disciplines"><span class="mouse"></span>Scroll to cross the bridge</a>
 </section>
 <div class="walk" aria-hidden="true"></div>
 <section class="stone narrow">
@@ -49,8 +48,8 @@
   </div>
 </section>
 <div class="walk" aria-hidden="true"></div>
-<section class="work stone wide" id="work">
-    <div class="section-heading"><h2>Things I've helped build.</h2><p>A selection of systems, workflows and experiences I've helped shape. Press the button on each one to watch the idea work. The demos are illustrations, not the real systems.</p></div>
+<section class="work" id="work">
+    <div class="section-heading"><h2>Things I've <br>helped build.</h2><p class="flourish">ideas, made real</p><p>A selection of systems, workflows and experiences I've helped shape. Press the button on each one to watch the idea work. The demos are illustrations, not the real systems.</p></div>
   <div class="project-grid">
     <article id="p-terraform" class="project project-large">
       <div class="demo" data-demo="seq"><div class="screen"><div class="chips"><span class="chip">Project</span><span class="chip">IAM</span><span class="chip">Network</span><span class="chip">APIs</span></div></div><button class="run">Apply the baseline</button><p class="say" aria-live="polite">A new project starts empty.</p></div>
@@ -85,14 +84,18 @@
   <p class="tag">Open the book</p>
 </section>
 <template id="story">
-  <h2 id="panel-title">Technical curiosity, human perspective.</h2>
-  <p>I'm a Bachelor of IT (Co-op) student at UTS with experience in the CISO team at UpGuard. I enjoy work that sits between engineering and people: making infrastructure repeatable, access easier to reason about, processes less fragile and tools more useful.</p>
-  <h3>Beyond technology</h3>
-  <p>Tutoring, teaching and debating have shaped how I communicate, explain complex ideas and work with different people.</p>
-  <h3>Education</h3>
-  <p>UTS, Bachelor of IT (Co-op), 2026 to 2028 expected.<br>Malek Fahd Islamic School, HSC 2025, ATAR 93.95, Dux.</p>
-  <p><a class="button" href="mailto:nisakharrl@gmail.com">Say hello</a></p>
+  <section><h2>Technical curiosity, human perspective.</h2><p>I'm a Bachelor of IT (Co-op) student at UTS with experience in the CISO team at UpGuard.</p><p class="flourish">my story</p></section>
+  <section><h3>What I enjoy</h3><p>Work that sits between engineering and people: making infrastructure repeatable, access easier to reason about, processes less fragile and tools more useful.</p></section>
+  <section><h3>At UpGuard</h3><p>IT / Platform Intern in the CISO team in Sydney, since July 2026.</p><p>Cloud infrastructure, automation, identity and access, security operations and AI-assisted internal tools.</p></section>
+  <section><h3>Studying</h3><p>Bachelor of Information Technology (Co-op) at the University of Technology Sydney, 2026 to 2028 expected.</p><p>Networking, programming, web systems and communication for IT professionals.</p></section>
+  <section><h3>Beyond technology</h3><p>Tutoring, teaching and debating have shaped how I communicate, explain complex ideas and work with different people.</p></section>
+  <section><h3>The next chapter</h3><p>I'm interested in opportunities across software, cloud, cybersecurity, AI and product-focused engineering.</p><p><a class="button" href="mailto:nisakharrl@gmail.com">Say hello</a></p></section>
 </template>
+<dialog id="storybook" aria-label="Nisa's story">
+  <button class="sb-close">Close</button>
+  <div class="sb-book"><div class="sb-page sb-left"></div><div class="sb-page sb-right"></div></div>
+  <div class="sb-nav"><button class="sb-prev">Previous page</button><span class="sb-count" aria-live="polite"></span><button class="sb-next">Next page</button></div>
+</dialog>
 <div class="walk" aria-hidden="true"></div>
 <section class="journey stone" id="journey">
     <div class="section-heading"><h2>The path so far.</h2><p>Scroll, and each rose lights up as you reach it.</p></div>
@@ -101,9 +104,9 @@
     <article tabindex="0"><svg class="bloom" viewBox="-20 -20 40 40" aria-hidden="true"><ellipse cx="0" cy="-10" rx="8" ry="10" transform="rotate(0)"/><ellipse cx="0" cy="-10" rx="8" ry="10" transform="rotate(72)"/><ellipse cx="0" cy="-10" rx="8" ry="10" transform="rotate(144)"/><ellipse cx="0" cy="-10" rx="8" ry="10" transform="rotate(216)"/><ellipse cx="0" cy="-10" rx="8" ry="10" transform="rotate(288)"/><circle r="6"/></svg><span class="timeline-date">FEB 2026 — PRESENT</span><div><h3>Bachelor of Information Technology (Co-op)</h3><p>University of Technology Sydney. Networking Fundamentals, Programming Fundamentals, Web Systems and Communication for IT Professionals.</p></div></article>
     <article tabindex="0"><svg class="bloom" viewBox="-20 -20 40 40" aria-hidden="true"><ellipse cx="0" cy="-10" rx="8" ry="10" transform="rotate(0)"/><ellipse cx="0" cy="-10" rx="8" ry="10" transform="rotate(72)"/><ellipse cx="0" cy="-10" rx="8" ry="10" transform="rotate(144)"/><ellipse cx="0" cy="-10" rx="8" ry="10" transform="rotate(216)"/><ellipse cx="0" cy="-10" rx="8" ry="10" transform="rotate(288)"/><circle r="6"/></svg><span class="timeline-date">FEB 2026 — PRESENT</span><div><h3>Volunteer Teacher · ISRA Youth College</h3><p>Teach and mentor students in weekend youth programs, preparing lesson materials and explaining ideas to different groups.</p></div></article>
     <article tabindex="0"><svg class="bloom" viewBox="-20 -20 40 40" aria-hidden="true"><ellipse cx="0" cy="-10" rx="8" ry="10" transform="rotate(0)"/><ellipse cx="0" cy="-10" rx="8" ry="10" transform="rotate(72)"/><ellipse cx="0" cy="-10" rx="8" ry="10" transform="rotate(144)"/><ellipse cx="0" cy="-10" rx="8" ry="10" transform="rotate(216)"/><ellipse cx="0" cy="-10" rx="8" ry="10" transform="rotate(288)"/><circle r="6"/></svg><span class="timeline-date">JAN 2025 — PRESENT</span><div><h3>Private Tutor</h3><p>Run a tutoring practice for Kindergarten to Year 12, including HSC subjects. Use structured spreadsheets and individual study plans to track progress.</p></div></article>
-    <article tabindex="0"><svg class="bloom" viewBox="-20 -20 40 40" aria-hidden="true"><ellipse cx="0" cy="-10" rx="8" ry="10" transform="rotate(0)"/><ellipse cx="0" cy="-10" rx="8" ry="10" transform="rotate(72)"/><ellipse cx="0" cy="-10" rx="8" ry="10" transform="rotate(144)"/><ellipse cx="0" cy="-10" rx="8" ry="10" transform="rotate(216)"/><ellipse cx="0" cy="-10" rx="8" ry="10" transform="rotate(288)"/><circle r="6"/></svg><span class="timeline-date">2021 — 2025</span><div><h3>Debating & school leadership</h3><p>Represented my school in inter-school debating, winning two grand finals and developing collaborative argumentation skills.</p></div></article>
+    <article tabindex="0"><svg class="bloom" viewBox="-20 -20 40 40" aria-hidden="true"><ellipse cx="0" cy="-10" rx="8" ry="10" transform="rotate(0)"/><ellipse cx="0" cy="-10" rx="8" ry="10" transform="rotate(72)"/><ellipse cx="0" cy="-10" rx="8" ry="10" transform="rotate(144)"/><ellipse cx="0" cy="-10" rx="8" ry="10" transform="rotate(216)"/><ellipse cx="0" cy="-10" rx="8" ry="10" transform="rotate(288)"/><circle r="6"/></svg><span class="timeline-date">2021 — 2025</span><div><h3>Debating & leadership</h3><p>Competed in inter-school debating, winning two grand finals and developing collaborative argumentation skills.</p></div></article>
   </div>
-  <div class="education-strip"><span>EDUCATION</span><strong>UTS · Bachelor of IT (Co-op)</strong><i>2026—2028 expected</i><strong>Malek Fahd Islamic School</strong><i>HSC 2025 · ATAR 93.95 · Dux</i></div>
+  <div class="education-strip"><span>EDUCATION</span><strong>UTS · Bachelor of IT (Co-op)</strong><i>2026—2028 expected</i></div>
 </section>
 <div class="walk" aria-hidden="true"></div>
 <section class="lab" id="lab">
@@ -117,12 +120,14 @@
   </div>
 </section>
 <div class="walk" aria-hidden="true"></div>
-<section class="contact stone narrow" id="contact">
+<section class="contact" id="contact">
+ <div class="door-card">
   <h2>Let's make something meaningful.</h2>
   <p>I'm interested in opportunities across software, cloud, cybersecurity, AI and product-focused engineering.</p>
   <div class="actions"><a class="button" href="mailto:nisakharrl@gmail.com">Email me</a><button class="button ghost" id="copy">Copy my email</button></div>
   <p class="quiet" id="copied" aria-live="polite">nisakharrl@gmail.com</p>
   <p class="links"><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://github.com/nisa-roy" target="_blank" rel="noreferrer">GitHub</a></p>
+ </div>
 </section>
 </main>
 <dialog id="panel" aria-labelledby="panel-title"><button class="close">Close</button><canvas class="motif" width="1200" height="300" aria-hidden="true"></canvas><div class="body"></div></dialog>
@@ -131,4 +136,5 @@
 <script src="scene.js"></script>
 <script src="script.js"></script>
 <script src="paths.js"></script>
+<script src="book.js"></script>
 </body></html>
