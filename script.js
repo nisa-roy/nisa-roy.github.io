@@ -4,9 +4,6 @@ const menu=document.querySelector('.menu-toggle'),nav=document.querySelector('.n
 menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(o));menu.textContent=o?'Close':'Menu'});
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='Menu'}));
 
-// lily pads turn over
-$$('.pad').forEach(p=>p.addEventListener('click',()=>p.setAttribute('aria-pressed',p.getAttribute('aria-pressed')!=='true')));
-
 // project demos
 const wait=ms=>new Promise(r=>setTimeout(r,reduced?0:ms));
 const lines={0:['Creating the project','Setting IAM roles','Laying out the network','Enabling APIs. Baseline ready.'],
@@ -24,10 +21,6 @@ $$('.demo').forEach((d,i)=>{
     busy=false;
   });
 });
-
-// about tabs
-const tabs=$$('.tabs button'),panels=$$('.panel');
-tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(o=>o.setAttribute('aria-selected',o===t));panels.forEach((p,i)=>p.hidden=i!==+t.dataset.tab)}));
 
 // timeline roses light up as you reach them
 const stops=$$('.timeline article'),line=document.querySelector('.timeline');
@@ -59,7 +52,7 @@ document.getElementById('copy').addEventListener('click',async()=>{
     if(petals.length>160) petals.shift();
     petals.push({x:x+(Math.random()-.5)*12,y:y+(Math.random()-.5)*8,vx:vx*.08+(Math.random()-.5)*1.1,vy:vy*.04+Math.random()*.5,
       s:6+Math.random()*8,a:Math.random()*6.28,va:(Math.random()-.5)*.07,f:Math.random()*6.28,vf:.04+Math.random()*.07,
-      life:0,max:110+Math.random()*90,c:colours[Math.random()*colours.length|0],star:document.body.classList.contains('is-night')});
+      life:0,max:(y<0?520:110)+Math.random()*90,c:colours[Math.random()*colours.length|0],star:document.body.classList.contains('is-night')});
     if(!running){running=true;then=performance.now();requestAnimationFrame(tick)}
   };
   const draw=p=>{
@@ -100,6 +93,8 @@ document.getElementById('copy').addEventListener('click',async()=>{
   addEventListener('pointerdown',e=>{for(let i=0;i<9;i++) spawn(e.clientX,e.clientY,(Math.random()-.5)*70,-Math.random()*60)},{passive:true});
   addEventListener('pointerup',()=>last=null);
   document.addEventListener('mouseleave',()=>{pointer=last=null});
+  // petals (stars at night) float down on their own
+  setInterval(()=>{if(!document.hidden) spawn(Math.random()*w,-14,(Math.random()-.3)*14,8)},1300);
   // a few petals keep falling while the cursor rests
   setInterval(()=>{if(pointer&&!document.hidden) spawn(pointer.x,pointer.y+10)},320);
 })();
