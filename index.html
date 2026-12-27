@@ -8,7 +8,7 @@
 <title>Nisa Kharrl — Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;1,6..12,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -17,58 +17,62 @@
 <header class="site-header">
   <a class="brand" href="#top">Nisa Kharrl</a>
   <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">Menu</button>
-  <nav class="nav"><a href="#work">Work</a><a href="#about">About</a><a href="#journey">Journey</a><a href="#lab">Playground</a><a href="#contact">Contact</a></nav>
+  <nav class="nav"><a href="#top">Home</a><a href="#about">About</a><a href="#disciplines">Paths</a><a href="#work">Projects</a><a href="#journey">Journey</a><a href="#contact">Contact</a></nav>
+  <button id="sound" class="sound" aria-pressed="false">Sound off</button>
 </header>
+<button id="window-egg" class="egg-window" aria-label="A lit window in the castle"></button>
 <main id="top">
 <section class="hero">
   <h1>Making ideas take flight.</h1>
+  <p class="type"><span class="sr">I build cloud automation, safer access and helpful AI tools.</span><span id="type" aria-hidden="true"></span></p>
   <p>I'm Nisa, an IT student and aspiring engineer exploring the space between software, cloud infrastructure, cybersecurity and thoughtful design.</p>
   <div class="actions"><a class="button" href="#work">See my work</a><a class="button ghost" href="#about">About me</a></div>
-  <p class="hint">Scroll to cross the bridge. Touch the water to ripple it.</p>
+  <a class="scroll" href="#disciplines"><span class="mouse"></span>Scroll to cross the bridge</a>
 </section>
 <div class="walk" aria-hidden="true"></div>
 <section class="stone narrow">
+  <button class="egg-rose" aria-label="A single rose">✿</button>
   <h2>Curiosity is a good place to start.</h2>
   <p>I like understanding how things work, finding the friction in a process, and building something that makes it better. My experience spans cloud infrastructure, identity and access, workflow automation, AI-assisted tools and digital experiences.</p>
   <p class="quiet">Currently studying a Bachelor of Information Technology (Co-op) at the University of Technology Sydney.</p>
 </section>
 <div class="walk" aria-hidden="true"></div>
 <section class="pond" id="disciplines">
-  <div class="plaque"><h2>Many paths, one curious mind.</h2><p>Turn over a lily pad to read what's underneath.</p></div>
+  <div class="plaque"><h2>The enchanted paths</h2><p>Choose a lily pad to discover where it leads.</p></div>
   <div class="pads">
-    <button class="pad" aria-pressed="false"><span class="flip"><span class="face top"><img class="lily" src="assets/lily.webp" alt=""><b>Software engineering</b></span><span class="face under"><span>Building applications, programming fundamentals and solving problems with code.</span></span></span></button>
-    <button class="pad" aria-pressed="false"><span class="flip"><span class="face top"><img class="lily" src="assets/lily.webp" alt=""><b>Cybersecurity</b></span><span class="face under"><span>Identity, access management, security processes and thoughtful risk reduction.</span></span></span></button>
-    <button class="pad" aria-pressed="false"><span class="flip"><span class="face top"><img class="lily" src="assets/lily.webp" alt=""><b>Cloud &amp; DevOps</b></span><span class="face under"><span>Google Cloud, infrastructure as code, repeatable environments and automation.</span></span></span></button>
-    <button class="pad" aria-pressed="false"><span class="flip"><span class="face top"><img class="lily" src="assets/lily.webp" alt=""><b>AI engineering</b></span><span class="face under"><span>AI agents, specialist workflows, knowledge systems and practical automation.</span></span></span></button>
-    <button class="pad" aria-pressed="false"><span class="flip"><span class="face top"><img class="lily" src="assets/lily.webp" alt=""><b>Product &amp; design</b></span><span class="face under"><span>Digital experiences, interface design, product thinking and independent projects.</span></span></span></button>
-    <button class="pad" aria-pressed="false"><span class="flip"><span class="face top"><img class="lily" src="assets/lily.webp" alt=""><b>Data &amp; analytics</b></span><span class="face under"><span>Working with spreadsheets, structured information and visual explanations of data.</span></span></span></button>
+    <button class="pad" data-path="code" aria-haspopup="dialog" aria-label="Programming. Building applications and solving problems with code. Explore this path."><span class="ring"></span><span class="flip"><span class="face top"><img class="lily" alt="" data-lily><svg class="icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M9 8H4v12h5M19 8h5v12h-5M16 6l-4 16"/></svg><b>Programming</b></span><span class="face under"><b>Programming</b><span>Building applications and solving problems with code.</span><em>Explore this path →</em></span></span></button>
+    <button class="pad" data-path="cyber" aria-haspopup="dialog" aria-label="Cybersecurity. Identity, access management and thoughtful risk reduction. Explore this path."><span class="ring"></span><span class="flip"><span class="face top"><img class="lily" alt="" data-lily><svg class="icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3l9 4v7c0 6-4 9-9 11-5-2-9-5-9-11V7zM14 11a2.5 2.5 0 110 5 2.500 2.500 0 010-5zM14 16v4"/></svg><b>Cybersecurity</b></span><span class="face under"><b>Cybersecurity</b><span>Identity, access management and thoughtful risk reduction.</span><em>Explore this path →</em></span></span></button>
+    <button class="pad" data-path="cloud" aria-haspopup="dialog" aria-label="Cloud &amp; DevOps. Reliable infrastructure and automated cloud operations. Explore this path."><span class="ring"></span><span class="flip"><span class="face top"><img class="lily" alt="" data-lily><svg class="icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M8 20h13a5 5 0 000-10 7 7 0 00-13-1 5.500 5.500 0 000 11z"/></svg><b>Cloud &amp; DevOps</b></span><span class="face under"><b>Cloud &amp; DevOps</b><span>Reliable infrastructure and automated cloud operations.</span><em>Explore this path →</em></span></span></button>
+    <button class="pad" data-path="ai" aria-haspopup="dialog" aria-label="AI engineering. AI agents, specialist workflows and practical automation. Explore this path."><span class="ring"></span><span class="flip"><span class="face top"><img class="lily" alt="" data-lily><svg class="icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3l3 8 8 3-8 3-3 8-3-8-8-3 8-3zM23 3v5M20.500 5.500h5"/></svg><b>AI engineering</b></span><span class="face under"><b>AI engineering</b><span>AI agents, specialist workflows and practical automation.</span><em>Explore this path →</em></span></span></button>
+    <button class="pad" data-path="design" aria-haspopup="dialog" aria-label="Product &amp; design. Digital experiences, interfaces and independent projects. Explore this path."><span class="ring"></span><span class="flip"><span class="face top"><img class="lily" alt="" data-lily><svg class="icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 23l2-6L19 5l4 4-12 12zM16 8l4 4M14 23h10"/></svg><b>Product &amp; design</b></span><span class="face under"><b>Product &amp; design</b><span>Digital experiences, interfaces and independent projects.</span><em>Explore this path →</em></span></span></button>
+    <button class="pad" data-path="data" aria-haspopup="dialog" aria-label="Data &amp; analytics. Structured information and visual explanations of data. Explore this path."><span class="ring"></span><span class="flip"><span class="face top"><img class="lily" alt="" data-lily><svg class="icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 22l6-8 6 4 8-12M4 22h0M10 14h0M16 18h0M24 6h0"/></svg><b>Data &amp; analytics</b></span><span class="face under"><b>Data &amp; analytics</b><span>Structured information and visual explanations of data.</span><em>Explore this path →</em></span></span></button>
   </div>
 </section>
 <div class="walk" aria-hidden="true"></div>
 <section class="work stone wide" id="work">
     <div class="section-heading"><h2>Things I've helped build.</h2><p>A selection of systems, workflows and experiences I've helped shape. Press the button on each one to watch the idea work. The demos are illustrations, not the real systems.</p></div>
   <div class="project-grid">
-    <article class="project project-large">
+    <article id="p-terraform" class="project project-large">
       <div class="demo" data-demo="seq"><div class="screen"><div class="chips"><span class="chip">Project</span><span class="chip">IAM</span><span class="chip">Network</span><span class="chip">APIs</span></div></div><button class="run">Apply the baseline</button><p class="say" aria-live="polite">A new project starts empty.</p></div>
       <div class="project-info"><div class="project-meta">BUILD · GOOGLE CLOUD · TERRAFORM</div><h3>GCP Terraform<br>starter template</h3><p>A reusable infrastructure-as-code starting point designed to give new Google Cloud projects a consistent, reviewed baseline.</p><a href="https://github.com/nisa-roy" target="_blank" rel="noreferrer" class="project-link">Explore related work </a></div>
     </article>
-    <article class="project">
+    <article id="p-requests" class="project">
       <div class="demo" data-demo="seq"><div class="screen"><div class="chips"><span class="chip">Form</span><span class="chip">Validate</span><span class="chip">Create</span></div></div><button class="run">Send a request</button><p class="say" aria-live="polite">A request is waiting.</p></div>
       <div class="project-info"><div class="project-meta">PROCESS DESIGN · N8N · ASANA</div><h3>Self-service GCP<br>project requests</h3><p>Redesigned request intake and validation after inconsistent submissions caused avoidable back-and-forth.</p><a href="https://github.com/nisa-roy" target="_blank" rel="noreferrer" class="project-link">Explore related work </a></div>
     </article>
-    <article class="project">
+    <article id="p-access" class="project">
       <div class="demo" data-demo="seq"><div class="screen"><div class="chips"><span class="chip">User</span><span class="chip">Group</span><span class="chip">App</span></div></div><button class="run">Grant access</button><p class="say" aria-live="polite">A user needs access to an app.</p></div>
       <div class="project-info"><div class="project-meta">IAM · OKTA · SCIM</div><h3>Access requests &<br>provisioning</h3><p>Explored SaaS provisioning options through Okta, including SCIM, JIT and group-based access patterns.</p><a href="#contact" class="project-link">Discuss the work </a></div>
     </article>
-    <article class="project project-wide">
+    <article id="p-assistant" class="project project-wide">
       <div class="demo" data-demo="route"><div class="screen"><div class="chips"><span class="chip">Main agent</span></div><div class="chips"><span class="chip">Help desk</span><span class="chip">Okta support</span></div></div><button class="run">Send a ticket</button><p class="say" aria-live="polite">Pick up a ticket.</p></div>
       <div class="project-info"><div class="project-meta">AI AGENTS · CLAUDE CODE · SUB-AGENTS</div><h3>IT Productivity Assistant</h3><p>Designed a main agent with specialist workflows for IT help desk triage and Okta app integration support, grounded in real team pain points.</p><a href="#contact" class="project-link">Discuss the work </a></div>
     </article>
-    <article class="project">
+    <article id="p-secrets" class="project">
       <div class="demo" data-demo="secret"><div class="screen"><dl><dt>Owner</dt><dd>Platform team</dd><dt>Rotate by</dt><dd>Next quarter</dd><dt>Secret value</dt><dd class="hidden">never read</dd></dl></div><button class="run">Check the register</button><p class="say" aria-live="polite">Only dates and owners are tracked.</p></div>
       <div class="project-info"><div class="project-meta">SECRETS GOVERNANCE · N8N · ASANA</div><h3>Secrets rotation<br>reminder workflow</h3><p>A read-only reminder design that tracks ownership and rotation dates without exposing secret values to the automation.</p><a href="#contact" class="project-link">Discuss the work </a></div>
     </article>
-    <article class="project">
+    <article id="p-veridian" class="project">
       <div class="demo" data-demo="wardrobe"><div class="screen"><div class="swatches"><i></i><i></i><i></i></div><div class="wordmark">Veridian Studio</div></div><button class="run">Change the palette</button><p class="say" aria-live="polite">An editorial wardrobe concept.</p></div>
       <div class="project-info"><div class="project-meta">FRONTEND · PRODUCT · UI/UX</div><h3>Veridian Studio</h3><p>An independent digital concept exploring an editorial wardrobe experience, visual identity and interactive product presentation.</p><a href="https://nisa-roy.github.io/veridian-studio/" target="_blank" rel="noreferrer" class="project-link">Visit the experience </a></div>
     </article>
@@ -76,15 +80,19 @@
   <p class="work-footnote">Some work was completed during my internship and is described at a high level. Internal systems, credentials and confidential implementation details are intentionally excluded.</p>
 </section>
 <div class="walk" aria-hidden="true"></div>
-<section class="about stone" id="about">
-  <h2>Technical curiosity, human perspective.</h2>
-  <div class="tabs" role="tablist">
-    <button role="tab" aria-selected="true" data-tab="0">At work</button><button role="tab" aria-selected="false" data-tab="1">Beyond tech</button>
-  </div>
-  <div class="panel"><p>I'm a Bachelor of IT (Co-op) student at UTS with experience in the CISO team at UpGuard. I enjoy work that sits between engineering and people: making infrastructure repeatable, access easier to reason about, processes less fragile and tools more useful.</p></div>
-  <div class="panel" hidden><p>Tutoring, teaching and debating have shaped how I communicate, explain complex ideas and work with different people.</p></div>
-  <a class="button" href="mailto:nisakharrl@gmail.com">Say hello</a>
+<section class="about" id="about">
+  <button class="book" aria-haspopup="dialog"><span class="cover"><span>Nisa's story</span><i>✿</i></span></button>
+  <p class="tag">Open the book</p>
 </section>
+<template id="story">
+  <h2 id="panel-title">Technical curiosity, human perspective.</h2>
+  <p>I'm a Bachelor of IT (Co-op) student at UTS with experience in the CISO team at UpGuard. I enjoy work that sits between engineering and people: making infrastructure repeatable, access easier to reason about, processes less fragile and tools more useful.</p>
+  <h3>Beyond technology</h3>
+  <p>Tutoring, teaching and debating have shaped how I communicate, explain complex ideas and work with different people.</p>
+  <h3>Education</h3>
+  <p>UTS, Bachelor of IT (Co-op), 2026 to 2028 expected.<br>Malek Fahd Islamic School, HSC 2025, ATAR 93.95, Dux.</p>
+  <p><a class="button" href="mailto:nisakharrl@gmail.com">Say hello</a></p>
+</template>
 <div class="walk" aria-hidden="true"></div>
 <section class="journey stone" id="journey">
     <div class="section-heading"><h2>The path so far.</h2><p>Scroll, and each rose lights up as you reach it.</p></div>
@@ -100,6 +108,8 @@
 <div class="walk" aria-hidden="true"></div>
 <section class="lab" id="lab">
     <div class="section-heading"><h2>Under the night sky.</h2><p>Small interactive experiments that make technical ideas easier to explore. More experiments are on the way.</p></div>
+  <div class="constellation"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="12" y1="30" x2="28" y2="10"/><line x1="12" y1="30" x2="34" y2="52"/><line x1="34" y1="52" x2="20" y2="78"/><line x1="34" y1="52" x2="56" y2="28"/><line x1="56" y1="28" x2="72" y2="8"/><line x1="56" y1="28" x2="62" y2="66"/><line x1="62" y1="66" x2="47" y2="86"/><line x1="62" y1="66" x2="86" y2="48"/><line x1="72" y1="8" x2="86" y2="48"/></svg><button class="star" style="left:12%;top:30%" data-where="GCP Terraform starter template and self-service project requests.">Google Cloud</button><button class="star" style="left:28%;top:10%" data-where="GCP Terraform starter template.">Terraform</button><button class="star" style="left:34%;top:52%" data-where="Self-service project requests and the secrets rotation reminder.">n8n</button><button class="star" style="left:20%;top:78%" data-where="Self-service project requests and the secrets rotation reminder.">Asana</button><button class="star" style="left:56%;top:28%" data-where="Access requests and provisioning, and the IT productivity assistant.">Okta</button><button class="star" style="left:66%;top:6%" data-where="Access requests and provisioning.">SCIM and JIT</button><button class="star" style="left:62%;top:66%" data-where="The IT productivity assistant and its sub-agents.">Claude Code</button><button class="star" style="left:47%;top:86%" data-where="Tracking students' progress in my tutoring practice.">Spreadsheets</button><button class="star" style="left:86%;top:48%" data-where="Teaching at ISRA Youth College, private tutoring and debating.">Communication</button></div>
+  <p class="where" aria-live="polite">Touch a star to see where I've used it.</p>
   <div class="lab-grid">
     <a class="lab-card" href="https://nisa-roy.github.io/web-systems-assignment/" target="_blank" rel="noreferrer"><span>Frontend</span><b>Web systems</b><p>Explore a university web development project.</p><i>Open experiment</i></a>
     <div class="lab-card lab-soon"><span>Networking</span><b>Subnet explorer</b><p>A visual CIDR and subnetting tool.</p><i>Planned experiment</i></div>
@@ -115,7 +125,10 @@
   <p class="links"><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://github.com/nisa-roy" target="_blank" rel="noreferrer">GitHub</a></p>
 </section>
 </main>
+<dialog id="panel" aria-labelledby="panel-title"><button class="close">Close</button><canvas class="motif" width="1200" height="300" aria-hidden="true"></canvas><div class="body"></div></dialog>
+<p class="whisper" role="status"></p>
 <footer><span>© 2026 Nisa Kharrl</span><a href="#top">Back to the start of the bridge</a></footer>
 <script src="scene.js"></script>
 <script src="script.js"></script>
+<script src="paths.js"></script>
 </body></html>
