@@ -13,7 +13,7 @@ precision mediump float;
 #endif
 #define RIP 20
 uniform vec2 res;uniform float time,camZ,front,night,prog,W,hor;
-uniform vec3 rip[RIP];
+uniform vec3 rip[RIP];uniform float gz,opn;
 float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
@@ -40,7 +40,7 @@ vec4 castle(vec2 uv){
  col=mix(col,vec3(.36,.34,.42),win*.7);
  col=mix(col,vec3(.075,.085,.17),night*.9);
  col+=night*win*step(.8,hash(floor(g)+7.))*vec3(1.,.72,.34)*.8;
- return vec4(col,m);}
+ return vec4(col,m*(1.-smoothstep(26.,12.,gz-camZ)));}
 vec3 sky(vec3 d){
  vec2 uv=d.xy/max(d.z,.05);float y=max(uv.y,0.);
  vec3 day=mix(vec3(.985,.93,.86),vec3(.62,.70,.80),smoothstep(0.,.55,y));
@@ -182,6 +182,60 @@ vec4 pads(vec2 p){
   float y=smoothstep(.055,.04,fr);o=vec4(mix(o.rgb,vec3(.98,.75,.22)*(.8+.4*noise(fq*90.)),y),max(o.a,y));
  }
  return o;}
+// the castle gatehouse waiting at the end of the bridge; x across, y above the deck
+vec4 gate(float x,float y){
+ float ax=abs(x),a=0.;
+ float wall=step(ax,2.3)*step(y,4.1+.28*step(.5,fract(x*1.7+.25)));
+ float gable=step(ax,1.5*(1.-(y-4.1)/1.5))*step(4.1,y)*step(y,5.6);
+ float tw=step(abs(ax-2.85),.68)*step(y,5.);
+ float roof=step(5.,y)*step(abs(ax-2.85),.86*(1.-(y-5.)/2.1))*step(y,7.1);
+ a=max(max(wall,gable),max(tw,roof))*step(-1.25,y);
+ if(a<.5)return vec4(0.);
+ // stone blocks
+ float row=floor(y/.3),bx=x/.62+.5*mod(row,2.);
+ float e=min(min(fract(bx),1.-fract(bx))*.62,min(fract(y/.3),1.-fract(y/.3))*.3);
+ vec3 c=mix(vec3(.74,.68,.66),vec3(.87,.81,.76),hash(vec2(floor(bx),row)));
+ c*=(.88+.24*fbm(vec2(x,y)*5.))*mix(.74,1.,smoothstep(.004,.022,e));
+ if(tw>.5){float u=(ax-2.85)/.68;c*=1.08-.34*u*u-.1*u;
+  vec2 q=vec2(ax-2.85,mod(y-.7,1.45)-.6);
+  float win=step(abs(q.x),.14)*step(-.22,q.y)*max(step(q.y,.18),step(length(vec2(q.x,q.y-.18)),.14));
+  if(y<4.6)c=mix(c,mix(vec3(.38,.34,.48),vec3(1.,.76,.4),.25+.7*night),win);}
+ if(roof>.5&&tw<.5)c=mix(vec3(.42,.36,.56),vec3(.62,.52,.70),.5+.5*sin((y*14.+step(.5,fract(x*5.))*3.14)))*(1.-.2*abs(ax-2.85));
+ if(tw<.5)c*=.91;
+ // rose window above the doors
+ vec2 rw=vec2(x,y-3.65);float rr=length(rw);
+ if(rr<.4){float sp=abs(sin(atan(rw.y,rw.x)*4.));c=rr>.33||sp<.14||abs(rr-.14)<.02?vec3(.88,.82,.76):mix(vec3(.55,.48,.72),vec3(1.,.74,.62),rr*2.5);}
+ // doorway: arch springing at 1.9
+ float dd=y<1.9?ax:length(vec2(x,y-1.9));
+ if(y>=0.&&dd<1.24){
+  float seg=fract(atan(y-1.9,x)*4.5);if(y<1.9)seg=fract(y*2.6);
+  c=vec3(.93,.87,.81)*(.9+.12*fbm(vec2(x,y)*9.))*(seg<.05?.72:1.)*(dd<1.04?.72:1.);
+ }
+ if(y>=0.&&dd<.98){
+  float gap=opn*.56;
+  if(ax<gap){c=mix(vec3(1.,.93,.78),vec3(.98,.66,.46),clamp(y/2.9,0.,1.));c+=.14*exp(-length(vec2(x*3.,y-.9))*1.2);return vec4(c,2.);}
+  float u=(ax-gap)/max(.98-gap,.01);
+  c=mix(vec3(.45,.27,.24),vec3(.60,.39,.31),noise(vec2(u*5.+step(0.,x)*7.,y*.8)));
+  c*=.82+.28*noise(vec2(u*60.,y*3.));
+  c*=mix(.6,1.,smoothstep(.0,.07,min(fract(u*4.),1.-fract(u*4.))));
+  float strap=step(abs(y-.45),.055)+step(abs(y-1.55),.055);
+  if(strap>0.&&u>.06){c=vec3(.19,.17,.21);if(length(vec2(fract(u*7.)-.5,mod(y-.45,1.1)*7.))<.22)c=vec3(.75,.62,.42);}
+  if(abs(length(vec2((u-.17)*(.98-gap),y-1.08))-.085)<.022)c=vec3(.93,.76,.42);
+  c*=1.-.35*smoothstep(.75,1.,dd/.98);
+  c+=vec3(1.,.72,.4)*opn*.5*exp(-(ax-gap)*14.);
+ }
+ // climbing roses
+ float clim=noise(vec2(x*1.6,y*1.3))+.35*smoothstep(1.3,2.2,ax)-.25*smoothstep(1.,3.4,y);
+ if(clim>.83&&dd>1.05){vec4 r=rose(vec2(x,y)*.8,.3);c=mix(c,r.rgb,r.a);}
+ // lanterns beside the doors
+ vec2 l=vec2(ax-1.55,y-1.75);
+ c+=vec3(1.,.72,.34)*exp(-length(l)*6.)*(.45+.6*night);
+ if(abs(l.x)<.07&&abs(l.y)<.13)c=vec3(1.,.88,.58);
+ if(abs(l.x)<.11&&abs(abs(l.y)-.15)<.025)c=vec3(.2,.17,.22);
+ return vec4(c,1.);}
+vec3 gateShade(vec4 g,float t){
+ vec3 c=g.a>1.5?g.rgb:light(g.rgb);
+ return mix(c,mix(vec3(.93,.89,.91),vec3(.17,.21,.38),night),1.-exp(-max(t-7.,0.)*.055));}
 void main(){
  vec2 uv=(gl_FragCoord.xy-vec2(res.x*.5,res.y*hor))/res.y;
  vec3 d=normalize(vec3(uv,1.));
@@ -201,6 +255,7 @@ void main(){
   vec3 rd=reflect(d,n);rd.y=abs(rd.y);
   vec3 refl=sky(rd);
   for(int s=0;s<2;s++){float tr;vec4 r=rail(P,rd,s==0?-1.:1.,tr);if(tr<60.)refl=mix(refl,light(r.rgb)*.85,r.a);}
+  if(rd.z>.05){float tg=(gz-P.z)/rd.z;if(tg>0.){vec4 gr=gate(P.x+rd.x*tg,P.y+rd.y*tg);if(gr.a>.5)refl=mix(refl,gateShade(gr,t)*.9,smoothstep(36.,18.,gz-camZ));}}
   float fr=.2+.8*pow(1.-max(dot(-d,n),0.),3.);
   vec3 deep=mix(vec3(.17,.31,.29),vec3(.012,.035,.085),night);
   deep=mix(deep,mix(vec3(.36,.5,.43),vec3(.04,.09,.17),night),fbm(P.xz*.33)*.8);
@@ -243,9 +298,13 @@ void main(){
   col=mix(col,mix(vec3(.94,.92,.89),vec3(.17,.21,.38),night),1.-exp(-max(tDeck-6.,0.)*.04));
   tHit=tDeck;
  }
+ float tGate=(gz-ro.z)/d.z,gk=smoothstep(36.,18.,gz-ro.z),tBlock=1e5;
+ if(tGate>0.&&tGate<tHit){vec4 gc=gate(ro.x+d.x*tGate,ro.y+d.y*tGate);if(gc.a>.5){col=mix(col,gateShade(gc,tGate),gk);if(gk>.5)tBlock=tGate;}}
+ // warm light spilling from the open doors
+ if(tDeck<tGate){vec3 S=ro+d*tDeck;col+=opn*vec3(1.,.66,.36)*.4*exp(-abs(S.x)*2.2)*exp(-(gz-S.z)*.5);}
  for(int s=0;s<2;s++){
   float side=s==0?-1.:1.,t;vec4 r=rail(ro,d,side,t);
-  if(r.a>0.&&(t<tDeck)){
+  if(r.a>0.&&(t<tDeck)&&t<tBlock){
    vec3 c=light(r.rgb);
    float z=ro.z+d.z*t,y=ro.y+d.y*t,post=abs(fract(z/3.12+.5)-.5)*3.12;
    c+=night*vec3(1.,.7,.32)*exp(-length(vec2(post,y-1.24))*5.)*1.4;
@@ -254,7 +313,7 @@ void main(){
   }
   // lantern glow on the posts at night
   if(night>.05&&d.x*side>1e-4){float tl=(side*W-ro.x)/d.x;float z=ro.z+d.z*tl;
-   if(z<front-2.6){float post=abs(fract(z/3.12+.5)-.5)*3.12;col+=night*vec3(1.,.68,.3)*.5*exp(-length(vec2(post,ro.y+d.y*tl-1.25))*9.);}}
+   if(z<front-2.6&&tl<tBlock){float post=abs(fract(z/3.12+.5)-.5)*3.12;col+=night*vec3(1.,.68,.3)*.5*exp(-length(vec2(post,ro.y+d.y*tl-1.25))*9.);}}
  }
  col*=1.-.14*dot(uv*.8,uv*.8);
  col+=(hash(gl_FragCoord.xy)-.5)/90.;
@@ -267,7 +326,7 @@ gl.useProgram(prog);
 gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
 const a=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
 const U=n=>gl.getUniformLocation(prog,n);
-const u={res:U('res'),time:U('time'),camZ:U('camZ'),front:U('front'),night:U('night'),prog:U('prog'),W:U('W'),hor:U('hor'),rip:U('rip[0]')};
+const u={res:U('res'),time:U('time'),camZ:U('camZ'),front:U('front'),night:U('night'),prog:U('prog'),W:U('W'),hor:U('hor'),gz:U('gz'),opn:U('opn'),rip:U('rip[0]')};
 const rip=new Float32Array(60).fill(-99);let next=0,quality=Math.min(devicePixelRatio||1,1.5)*.85,w=1,h=1,W=1.8,hor=.6;
 const size=()=>{w=innerWidth;h=innerHeight;canvas.width=Math.round(w*quality);canvas.height=Math.round(h*quality);gl.viewport(0,0,canvas.width,canvas.height);
   W=Math.max(.95,Math.min(1.9,w/h*1.5));hor=w<700?.64:.6;if(still)render(performance.now())};
@@ -297,6 +356,9 @@ function render(now){
   document.body.classList.toggle('is-night',night>.5);
   gl.uniform2f(u.res,canvas.width,canvas.height);gl.uniform1f(u.time,still?8:clock());
   gl.uniform1f(u.camZ,camZ);gl.uniform1f(u.front,front);gl.uniform1f(u.night,night);gl.uniform1f(u.prog,p);
+  const gz=max*.0055+8.4,x=Math.min(1,Math.max(0,1-(gz-camZ-8.4)/3.2));
+  gl.uniform1f(u.gz,gz);gl.uniform1f(u.opn,x*x*(3-2*x));
+  document.body.classList.toggle('at-gate',gz-camZ<24);
   gl.uniform1f(u.W,W);gl.uniform1f(u.hor,hor);gl.uniform3fv(u.rip,rip);
   gl.drawArrays(gl.TRIANGLES,0,3);
 }
