@@ -14,7 +14,7 @@ precision mediump float;
 #define RIP 20
 uniform vec2 res;uniform float time,camZ,front,night,prog,W,hor;
 uniform vec3 rip[RIP];
-float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*noise(p);p=p*2.03+7.1;a*=.5;}return v;}
@@ -66,6 +66,10 @@ vec3 sky(vec3 d){
  float mh=.075+.09*fbm(vec2(uv.x*3.1+4.,1.))-.05*exp(-uv.x*uv.x*18.);
  col=mix(col,mix(vec3(.70,.72,.77),vec3(.09,.11,.22),night),smoothstep(mh+.004,mh,uv.y)*.8);
  vec4 c=castle(uv);col=mix(col,mix(c.rgb,col,.16),c.a);
+ // the castle's soft golden glow
+ float halo=exp(-length((uv-vec2(0.,.13))*vec2(7.,4.6))*1.3);
+ col+=vec3(1.,.78,.42)*halo*(.24+.07*sin(time*1.1))*(1.+night*.5)*(1.-c.a*.55);
+ col+=c.a*vec3(.16,.11,.03)*(.6+.4*sin(time*1.1));
  // forest: far band then tall trees at the sides
  float edge=smoothstep(.2,.75,abs(uv.x)/max(res.x/res.y*.62,.35));
  for(int i=0;i<2;i++){
@@ -208,12 +212,16 @@ void main(){
    vec4 pd=pads(P.xz+g*.05);
    col=mix(col,light(pd.rgb),pd.a*smoothstep(45.,25.,t));
   }
+  // moving light across the surface
+  vec2 cq=P.xz*1.7+w*5.;
+  float ca=pow(1.-abs(noise(cq+time*.35)-noise(cq*1.3-time*.28+4.)),12.);
+  col+=ca*mix(vec3(.16,.18,.13),vec3(.07,.1,.22),night)*exp(-t*.08);
   // bridge shadow on the water
   col*=1.-.3*smoothstep(W+.9,W,abs(P.x))*step(P.z,front-2.);
   // fireflies
   vec2 fg=P.xz*.9+vec2(sin(time*.3+P.z),time*.12),fi=floor(fg);
   if(night>.05&&hash(fi)>.86){float l=length(fract(fg)-.5);col+=night*vec3(1.,.82,.36)*(.02/(l*l+.02))*.5*(.6+.4*sin(time*2.+hash(fi)*30.));}
-  col=mix(col,sky(vec3(d.x,.002,d.z)),smoothstep(9.,75.,t));
+  col=mix(col,sky(vec3(d.x,.002,d.z)),smoothstep(7.,48.,t));
  }
  // stone deck, with the newest stones rising out of the water
  float tDeck=1e5;vec3 deck=vec3(0.);
